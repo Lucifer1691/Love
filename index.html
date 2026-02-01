@@ -2,143 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Batman ❤️ Azra</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batman ❤️ Azra</title>
 
 <style>
-*{box-sizing:border-box;font-family:'Comic Sans MS',cursive}
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+
 body{
-  margin:0;height:100vh;
-  background:radial-gradient(circle at top,#2b2b40,#000);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;color:white;
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#1b1b2f,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
 }
 
-/* BATMAN INTRO FLY */
-.bat-fly{
+/* BATMAN FLY IN */
+#batman-fly{
   position:fixed;
-  top:30%;
-  left:-120px;
-  font-size:60px;
-  animation:fly 4s ease forwards;
+  top:-200px;
+  width:120px;
+  animation:fly 3s ease forwards;
   z-index:5;
 }
-@keyframes fly{to{left:110%}}
+@keyframes fly{
+  to{top:30px}
+}
 
 /* CARD */
 .card{
-  display:none;
-  background:#1f1f2e;
-  padding:30px;
+  background:#121212;
   border-radius:22px;
+  padding:30px;
   width:90%;
   max-width:420px;
   text-align:center;
-  box-shadow:0 20px 40px rgba(0,0,0,.6);
-  animation:fadeIn 1s;
+  box-shadow:0 25px 60px rgba(0,0,0,.8);
+  animation:fade 1.5s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
 }
 
-.batman{font-size:32px}
-
-/* CAT */
-.cat{
-  width:120px;height:120px;background:#ffd6e0;
-  border-radius:50%;margin:20px auto;position:relative;
-  animation:float 2.5s infinite;
-}
-.cat::before,.cat::after{
-  content:"";position:absolute;top:-20px;
-  width:35px;height:35px;background:#ffd6e0;border-radius:50%;
-}
-.cat::before{left:10px}
-.cat::after{right:10px}
-.eye{width:10px;height:10px;background:#000;border-radius:50%;position:absolute;top:45px}
-.eye.left{left:35px}
-.eye.right{right:35px}
-.mouth{
-  width:18px;height:10px;border-bottom:3px solid #000;
-  border-radius:0 0 20px 20px;position:absolute;bottom:30px;left:50%;
-  transform:translateX(-50%);
-}
-.paw{
-  position:absolute;width:18px;height:18px;background:#ffd6e0;
-  border-radius:50%;bottom:-6px;right:15px;
-  animation:wave 1.2s infinite;
+.btns{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
 }
 
-@keyframes float{50%{transform:translateY(-12px)}}
-@keyframes wave{50%{transform:rotate(25deg)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
-#msg{margin-top:10px;font-size:18px}
-
-/* BUTTONS */
-.btns{margin-top:20px;display:flex;justify-content:center;gap:20px}
 button{
-  padding:10px 24px;border:none;border-radius:25px;
-  font-size:15px;cursor:pointer
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
 }
-#yes{background:#ff4d6d;color:white;opacity:.5;pointer-events:none}
-#no{background:#444;color:white;position:relative}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+  opacity:.4;
+  pointer-events:none;
+}
+
+#no{
+  background:#333;
+  color:white;
+  position:relative;
+}
 
 /* RESULT */
 #result{
-  display:none;position:fixed;inset:0;
-  background:radial-gradient(circle,#ffdde1,#1f1f2e);
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;color:#000;
-  overflow:hidden;
-}
-#result img{
-  width:280px;
-  border-radius:18px;
-  margin:15px;
-}
-
-/* HEARTS */
-.heart{
-  position:fixed;font-size:22px;color:#ff4d6d;
-  animation:fall linear forwards;
-}
-@keyframes fall{to{transform:translateY(110vh);opacity:0}}
-
-/* BATMAN END FLY */
-.bat-end{
+  display:none;
   position:fixed;
-  top:40%;
-  right:-120px;
-  font-size:60px;
-  animation:flyBack 4s ease forwards;
+  inset:0;
+  background:radial-gradient(circle,#ffdde1,#1b1b2f);
+  color:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
   z-index:10;
 }
-@keyframes flyBack{to{right:50%}}
 
-/* CAT HEAD TAP */
-.tap{animation:tap .5s ease infinite alternate}
-@keyframes tap{to{transform:translateY(6px)}}
+/* TAP SCENE */
+.tap{
+  position:relative;
+}
+.tap img{
+  width:200px;
+}
+.tap .bat{
+  width:120px;
+  position:absolute;
+  right:-60px;
+  top:40px;
+  animation:tap 1.2s infinite;
+}
+@keyframes tap{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* HEART FIREWORK */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
 </style>
 </head>
 
 <body>
 
-<!-- BATMAN INTRO -->
-<div class="bat-fly">🦇</div>
+<canvas id="fire"></canvas>
+
+<img src="batman.png" id="batman-fly">
 
 <div class="card" id="card">
-  <div class="batman">🦇 Hi Azra… I’m Batman</div>
-
-  <div class="cat" id="cat">
-    <div class="eye left"></div>
-    <div class="eye right"></div>
-    <div class="mouth"></div>
-    <div class="paw"></div>
-  </div>
-
-  <div id="msg">Will you be my Valentine? 💖</div>
+  <h2>🦇 Hi Azra, I’m Batman</h2>
+  <p id="msg">Will you be my Valentine?</p>
 
   <div class="btns">
-    <button id="yes">Yes 🥹</button>
-    <button id="no">No 😏</button>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
   </div>
 </div>
 
@@ -146,39 +138,30 @@ button{
   <h1>🖤 Azra & Batman 🦇</h1>
   <p>You are my forever pookie 💕</p>
 
-  <!-- ✅ GOOGLE DRIVE PHOTO (CORRECT FORMAT) -->
-  <img src="https://drive.google.com/uc?export=view&id=1sk9CY6wS-GUeY_z0K3-0XFw3BaWFzvkK" alt="Azra">
+  <div class="tap">
+    <img src="cat.png">
+    <img src="batman.png" class="bat">
+  </div>
 
-  <p>Love you meri hurr parii 💖</p>
+  <p>Love you forever 💖</p>
 </div>
 
-<!-- SONG -->
-<audio id="song" loop>
-  <source src="https://drive.google.com/uc?export=download&id=1Yvi8spYFFgFsVKivqwMJxEw50-KKbtP0">
-</audio>
+<audio id="song" src="song.mp3"></audio>
 
 <script>
-/* SHOW CARD AFTER INTRO */
-setTimeout(()=>{
-  document.getElementById("card").style.display="block";
-},4200);
-
-const no=document.getElementById("no");
-const yes=document.getElementById("yes");
-const msg=document.getElementById("msg");
 let step=0;
-
 const lines=[
-  "Really Azra? 🥺",
-  "Batman is nervous 😳",
-  "Last chance… say YES 💖"
+  "Are you really sure?",
+  "Batman is getting shy…",
+  "Okay… say YES 💖"
 ];
 
 no.onclick=()=>{
-  if(step<lines.length){
-    msg.innerText=lines[step++];
+  if(step<3){
+    msg.innerText=lines[step];
+    step++;
     if(step===3){
-      yes.style.opacity="1";
+      yes.style.opacity=1;
       yes.style.pointerEvents="auto";
     }
   }else{
@@ -188,39 +171,43 @@ no.onclick=()=>{
 };
 
 yes.onclick=()=>{
-  document.getElementById("card").style.display="none";
-  document.getElementById("result").style.display="flex";
-  document.getElementById("song").play().catch(()=>{});
-  heartFireworks();
-  endBatman();
+  card.style.display="none";
+  result.style.display="flex";
+  song.play();
+  startFire();
 };
 
-function heartFireworks(){
+/* HEART FIREWORK */
+const c=document.getElementById("fire");
+const ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+let hearts=[];
+
+function startFire(){
   setInterval(()=>{
-    for(let i=0;i<12;i++){
-      const h=document.createElement("div");
-      h.className="heart";
-      h.innerText="♥";
-      h.style.left=Math.random()*100+"vw";
-      h.style.top="-10px";
-      h.style.fontSize=20+Math.random()*20+"px";
-      h.style.animationDuration=2+Math.random()*2+"s";
-      document.body.appendChild(h);
-      setTimeout(()=>h.remove(),4000);
-    }
-  },600);
+    hearts.push({
+      x:Math.random()*c.width,
+      y:c.height,
+      s:Math.random()*2+2,
+      r:10
+    });
+  },150);
 }
 
-function endBatman(){
-  const bat=document.createElement("div");
-  bat.className="bat-end";
-  bat.innerText="🦇";
-  document.body.appendChild(bat);
-
-  setTimeout(()=>{
-    document.getElementById("cat").classList.add("tap");
-  },3000);
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  hearts.forEach((h,i)=>{
+    ctx.fillStyle="#ff4d6d";
+    ctx.font=h.r+"px serif";
+    ctx.fillText("♥",h.x,h.y);
+    h.y-=h.s;
+    h.r+=0.6;
+    if(h.y<0) hearts.splice(i,1);
+  });
+  requestAnimationFrame(draw);
 }
+draw();
 </script>
 
 </body>
